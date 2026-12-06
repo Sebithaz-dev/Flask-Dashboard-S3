@@ -14,7 +14,7 @@ Incluye CI/CD con GitHub Actions, contenedorización con Docker, despliegue auto
 - **Gráficos en el cliente**: Chart.js renderiza en el navegador — Flask solo envía JSON liviano
 - **API REST**: Endpoints JSON para consumir datos, filtros y predicciones desde cualquier frontend
 - **Modelo ML**: Integración con modelo HistGradientBoosting entrenado en pipeline separado ([Model-Training-S3](https://github.com/Sebithaz-dev/Model-Training-S3))
-- **Despliegue automático**: CI/CD con GitHub Actions → Kubernetes simulado (kind) → GHCR → Render
+- **Despliegue automático**: CI/CD con GitHub Actions → Kubernetes simulado (kind) → GHCR → AWS ECS (producción, [CitiBike-Infra](https://github.com/Sebithaz-dev/CitiBike-Infra)) y Render
 
 ## Dashboard Interactivo
 
