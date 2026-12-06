@@ -10,7 +10,6 @@ __pycache__
 coverage.xml
 htmlcov
 *.sarif
-tests
 k8s
 archivos-temp
 docker-compose.yml

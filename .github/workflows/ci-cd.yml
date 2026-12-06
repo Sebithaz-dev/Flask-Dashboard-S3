@@ -130,6 +130,13 @@ jobs:
       - name: Descargar codigo
         uses: actions/checkout@v4
 
+      # Las pruebas unitarias corren DENTRO del contenedor, con las mismas
+      # dependencias y sistema base que la imagen de produccion.
+      - name: Pruebas unitarias dentro del contenedor
+        run: |
+          docker build --target test -t dashboard-test:${{ github.sha }} .
+          docker run --rm dashboard-test:${{ github.sha }}
+
       - name: Construir imagen Docker (tag = SHA del commit)
         run: |
           docker build \

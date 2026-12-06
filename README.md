@@ -223,7 +223,7 @@ El modelo se entrena en un repositorio independiente: [Model-Training-S3](https:
 
 - **GitHub Actions `ci-cd.yml`**, en cadena (`needs`):
   1. `test`: pytest con cobertura mínima del 70 % (`--cov-fail-under=70`).
-  2. `docker-build`: imagen con tag = SHA del commit y smoke test de `/health` dentro del contenedor.
+  2. `docker-build`: pruebas unitarias **dentro del contenedor** (etapa `test` del Dockerfile, `docker build --target test`), imagen con tag = SHA del commit y smoke test de `/health` dentro del contenedor.
   3. `k8s-staging`: crea un cluster kind, aplica `k8s/`, fija la imagen del commit, espera el rollout y prueba `/health` a través del Service.
   4. `publish` (solo push a `main`): publica `ghcr.io/sebithaz-dev/flask-dashboard-s3:<sha>` y `:latest`.
   5. `deploy` (solo push a `main`, environment `production`): dispara el deploy en Render.

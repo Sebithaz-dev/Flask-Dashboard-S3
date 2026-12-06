@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.11-slim AS base
 
 ARG GIT_SHA=local
 LABEL org.opencontainers.image.source="https://github.com/Sebithaz-dev/Flask-Dashboard-S3" \
@@ -19,6 +19,18 @@ RUN pip install -r requirements.txt
 
 COPY app ./app
 COPY run.py .
+
+# --- Etapa de pruebas: mismas dependencias y codigo que produccion, mas los
+# tests. La CI la construye con `docker build --target test` y ejecuta pytest
+# dentro del contenedor. No forma parte de la imagen que se publica.
+FROM base AS test
+COPY requirements-dev.txt pytest.ini ./
+RUN pip install -r requirements-dev.txt
+COPY tests ./tests
+CMD ["pytest", "-q", "--cov=app", "--cov-fail-under=70"]
+
+# --- Etapa final (por defecto): imagen de produccion, sin tests ni pytest.
+FROM base AS runtime
 
 # Usuario sin privilegios
 RUN useradd --create-home --uid 10001 appuser \
